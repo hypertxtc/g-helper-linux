@@ -62,7 +62,7 @@ appstreamcli validate --no-net \
 %{_datadir}/icons/hicolor/scalable/apps/io.github.ghelperlinux.GHelper.svg
 %{_datadir}/icons/hicolor/128x128/apps/io.github.ghelperlinux.GHelper.png
 %{_prefix}/lib/systemd/user/ghelper-automation.service
-%{_udevrulesdir}/60-ghelper-hotkeys.rules
+%{_prefix}/lib/udev/rules.d/60-ghelper-hotkeys.rules
 %{_libexecdir}/ghelper-linux/rescan-pci
 %{_libexecdir}/ghelper-linux/setup-fix
 %{_datadir}/polkit-1/actions/io.github.ghelperlinux.GHelper.policy
