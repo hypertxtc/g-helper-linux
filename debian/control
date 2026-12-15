@@ -12,9 +12,9 @@ Build-Depends:
  desktop-file-utils,
  appstream,
 Standards-Version: 4.7.0
-Homepage: https://github.com/hypertxtc/g-helper-linux
-Vcs-Git: https://github.com/hypertxtc/g-helper-linux.git
-Vcs-Browser: https://github.com/hypertxtc/g-helper-linux
+Homepage: https://git.hypertextcoffee.com/hypertext/g-helper-linux
+Vcs-Git: https://git.hypertextcoffee.com/hypertext/g-helper-linux.git
+Vcs-Browser: https://git.hypertextcoffee.com/hypertext/g-helper-linux
 Rules-Requires-Root: no
 
 Package: ghelper-linux

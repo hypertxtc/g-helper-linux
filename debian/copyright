@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: ghelper-linux
-Source: https://github.com/hypertxtc/g-helper-linux
+Source: https://git.hypertextcoffee.com/hypertext/g-helper-linux
 Comment: The application icons in src/ghelper/data/ are original artwork
  released under the same licence as the code.
 

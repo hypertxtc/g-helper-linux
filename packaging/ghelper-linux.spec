@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 Name:           ghelper-linux
-Version:        %{?gh_version}%{!?gh_version:0.4.6}
+Version:        %{?gh_version}%{!?gh_version:0.4.7}
 Release:        1%{?dist}
 Summary:        G-Helper style control centre for ASUS laptops on Linux
 
@@ -68,6 +68,10 @@ appstreamcli validate --no-net \
 %{_datadir}/polkit-1/actions/io.github.ghelperlinux.GHelper.policy
 
 %changelog
+* Tue Dec 15 2026 Atlas <atlas@hypertextcoffee.com> - 0.4.7-1
+- Migrate built-in update checking, setup.sh, package metadata, and
+  documentation from GitHub to Forgejo (git.hypertextcoffee.com)
+
 * Sat Nov 21 2026 Atlas <atlas@hypertextcoffee.com> - 0.4.6-1
 - Add background and manual GitHub Releases update checking with an update
   banner, release notes / copy-command dialog, and Settings -> About toggle

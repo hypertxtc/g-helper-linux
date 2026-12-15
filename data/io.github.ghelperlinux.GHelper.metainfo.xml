@@ -7,8 +7,8 @@
   <name>g-helper-linux</name>
   <summary>Performance, fan and battery control for ASUS laptops</summary>
 
-  <url type="homepage">https://github.com/hypertxtc/g-helper-linux</url>
-  <url type="bugtracker">https://github.com/hypertxtc/g-helper-linux/issues</url>
+  <url type="homepage">https://git.hypertextcoffee.com/hypertext/g-helper-linux</url>
+  <url type="bugtracker">https://git.hypertextcoffee.com/hypertext/g-helper-linux/issues</url>
 
   <developer id="io.github.ghelperlinux">
     <name>g-helper-linux contributors</name>
@@ -62,6 +62,15 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="0.4.7" date="2026-12-15">
+      <description>
+        <p>Migrated hosting, releases, and automatic updates to Forgejo.</p>
+        <ul>
+          <li>Switched the built-in update checker, setup.sh installer, and project metadata from GitHub to Forgejo on git.hypertextcoffee.com.</li>
+          <li>Existing GitHub installations upgrading to 0.4.7 will automatically check Forgejo Releases for all future updates.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4.6" date="2026-11-21">
       <description>
         <p>In-app update checker and smoother upgrades.</p>

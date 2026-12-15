@@ -1,5 +1,8 @@
 # g-helper-linux
 
+> **Official repository:** https://git.hypertextcoffee.com/hypertext/g-helper-linux  
+> As of **v0.4.7**, development, releases, and automatic updates have moved from GitHub to Forgejo. Existing GitHub installs upgrading to `v0.4.7` are automatically switched to Forgejo for future updates.
+
 A lightweight, native control centre for ASUS laptops on Linux — a small
 G-Helper style front end for **asusd** (asusctl) and **cardwire**.
 The interface mirrors G-Helper's compact Windows layout and follows the
@@ -10,7 +13,6 @@ existing Linux services to do the work, exactly like G-Helper asks the ASUS
 System Control Interface on Windows.
 
 [![Latest Release](https://img.shields.io/badge/releases-Forgejo-blue.svg)](https://git.hypertextcoffee.com/hypertext/g-helper-linux/releases/latest)
-[![CI](https://github.com/hypertxtc/g-helper-linux/actions/workflows/ci.yml/badge.svg)](https://github.com/hypertxtc/g-helper-linux/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 
 ![g-helper-linux main window](docs/screenshot.png)

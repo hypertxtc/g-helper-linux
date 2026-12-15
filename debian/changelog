@@ -1,3 +1,11 @@
+ghelper-linux (0.4.7-1) unstable; urgency=medium
+
+  * Migrate the in-app update checker, setup.sh installer, package metadata,
+    and documentation from GitHub to Forgejo
+    (https://git.hypertextcoffee.com/hypertext/g-helper-linux).
+
+ -- Atlas <atlas@hypertextcoffee.com>  Tue, 15 Dec 2026 12:00:00 -0500
+
 ghelper-linux (0.4.6-1) unstable; urgency=medium
 
   * Add background and manual GitHub Releases update checking via an in-app
