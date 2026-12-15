@@ -409,7 +409,7 @@ class SettingsWindow(Adw.Window):
             section.add(row)
         self._check_updates_switch = ToggleRow(
             "Check for updates on startup",
-            subtitle="Checks GitHub Releases in the background.",
+            subtitle="Checks Forgejo Releases in the background.",
         )
         self._check_updates_switch.set_active(bool(self.settings.get("check_updates")))
         self._check_updates_switch.switch.connect(

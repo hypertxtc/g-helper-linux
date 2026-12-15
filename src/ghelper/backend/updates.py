@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""GitHub release update checker (standard-library HTTP, no GTK dependency)."""
+"""Forgejo release update checker (standard-library HTTP, no GTK dependency)."""
 
 from __future__ import annotations
 
@@ -12,10 +12,12 @@ import urllib.request
 
 from .. import APP_VERSION
 
-RELEASE_API = "https://api.github.com/repos/hypertxtc/g-helper-linux/releases/latest"
-RELEASE_PAGE = "https://github.com/hypertxtc/g-helper-linux/releases/latest"
+RELEASE_API = (
+    "https://git.hypertextcoffee.com/api/v1/repos/hypertext/g-helper-linux/releases/latest"
+)
+RELEASE_PAGE = "https://git.hypertextcoffee.com/hypertext/g-helper-linux/releases/latest"
 UPDATE_COMMAND = (
-    "curl -fsSL https://raw.githubusercontent.com/hypertxtc/g-helper-linux/main/setup.sh | bash"
+    "curl -fsSL https://git.hypertextcoffee.com/hypertext/g-helper-linux/raw/branch/main/setup.sh | bash"
 )
 
 _VERSION_RE = re.compile(r"^v?(\d+(?:\.\d+)*)")
@@ -76,12 +78,12 @@ def check_latest(
     api_url: str = RELEASE_API,
     timeout: float = 8.0,
 ) -> UpdateInfo:
-    """Query GitHub Releases and compare against ``current``."""
+    """Query Forgejo Releases and compare against ``current``."""
     req = urllib.request.Request(
         api_url,
         headers={
             "User-Agent": f"g-helper-linux/{current}",
-            "Accept": "application/vnd.github+json",
+            "Accept": "application/json",
         },
     )
     try:

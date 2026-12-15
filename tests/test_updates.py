@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""Headless unit tests for GitHub release update checking."""
+"""Headless unit tests for Forgejo release update checking."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ class CheckLatestTests(unittest.TestCase):
     def test_returns_available_when_newer_release_exists(self) -> None:
         payload = {
             "tag_name": "v0.4.6",
-            "html_url": "https://github.com/hypertxtc/g-helper-linux/releases/tag/v0.4.6",
+            "html_url": "https://git.hypertextcoffee.com/hypertext/g-helper-linux/releases/tag/v0.4.6",
             "body": "### Highlights\n- In-app update check\n- Smooth upgrade\n",
             "assets": [
                 {"name": "ghelper-linux_0.4.6-1_all.deb"},
@@ -69,18 +69,36 @@ class CheckLatestTests(unittest.TestCase):
         }
         with mock.patch.object(
             updates.urllib.request, "urlopen", return_value=_fake_response(payload)
-        ):
+        ) as mock_open:
             info = updates.check_latest(current="0.4.5")
+        req = mock_open.call_args[0][0]
+        self.assertEqual(req.full_url, updates.RELEASE_API)
+        self.assertEqual(req.get_header("Accept"), "application/json")
         self.assertTrue(info.available)
         self.assertEqual(info.current, "0.4.5")
         self.assertEqual(info.latest, "0.4.6")
         self.assertEqual(
-            info.url, "https://github.com/hypertxtc/g-helper-linux/releases/tag/v0.4.6"
+            info.url,
+            "https://git.hypertextcoffee.com/hypertext/g-helper-linux/releases/tag/v0.4.6",
         )
         self.assertEqual(info.notes, "Highlights\nIn-app update check\nSmooth upgrade")
         self.assertEqual(
             info.assets,
             ("ghelper-linux_0.4.6-1_all.deb", "ghelper-linux-0.4.6-1.fc45.noarch.rpm"),
+        )
+
+    def test_default_endpoints_point_to_forgejo(self) -> None:
+        self.assertEqual(
+            updates.RELEASE_API,
+            "https://git.hypertextcoffee.com/api/v1/repos/hypertext/g-helper-linux/releases/latest",
+        )
+        self.assertEqual(
+            updates.RELEASE_PAGE,
+            "https://git.hypertextcoffee.com/hypertext/g-helper-linux/releases/latest",
+        )
+        self.assertEqual(
+            updates.UPDATE_COMMAND,
+            "curl -fsSL https://git.hypertextcoffee.com/hypertext/g-helper-linux/raw/branch/main/setup.sh | bash",
         )
 
     def test_returns_not_available_on_same_version(self) -> None:

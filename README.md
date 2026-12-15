@@ -9,7 +9,7 @@ It is **not** a driver, daemon replacement or firmware tool. It asks the
 existing Linux services to do the work, exactly like G-Helper asks the ASUS
 System Control Interface on Windows.
 
-[![Latest Release](https://img.shields.io/github/v/release/hypertxtc/g-helper-linux)](https://github.com/hypertxtc/g-helper-linux/releases/latest)
+[![Latest Release](https://img.shields.io/badge/releases-Forgejo-blue.svg)](https://git.hypertextcoffee.com/hypertext/g-helper-linux/releases/latest)
 [![CI](https://github.com/hypertxtc/g-helper-linux/actions/workflows/ci.yml/badge.svg)](https://github.com/hypertxtc/g-helper-linux/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 
@@ -20,7 +20,7 @@ System Control Interface on Windows.
 On **Zorin OS 18+ / Ubuntu 24.04+**, **Fedora**, or **Arch**:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hypertxtc/g-helper-linux/main/setup.sh | bash
+curl -fsSL https://git.hypertextcoffee.com/hypertext/g-helper-linux/raw/branch/main/setup.sh | bash
 ```
 
 What `setup.sh` handles automatically:
@@ -33,7 +33,7 @@ First-time launches open **Setup Check** automatically if any prerequisite still
 
 ### Upgrading
 
-G-Helper checks GitHub Releases automatically on startup (configurable under **Settings → About**) and shows an **Update available** banner when a newer version is out. Re-running the same `curl ... | bash` command stops any running tray instance cleanly, upgrades the package, and relaunches the updated app.
+G-Helper checks Forgejo Releases automatically on startup (configurable under **Settings → About**) and shows an **Update available** banner when a newer version is out. Re-running the same `curl ... | bash` command stops any running tray instance cleanly, upgrades the package, and relaunches the updated app.
 
 ## Tested hardware & distros
 
@@ -173,7 +173,7 @@ the same tests from `debian/rules`. `lintian` is clean.
 Every push builds both `ghelper-linux` packages and uploads them as the `rpm`
 and `deb` workflow artifacts. Pushing a `v*` tag additionally builds the
 headless Ubuntu 24.04 `asusctl` DEB (`asusctl-deb`) and attaches all three
-packages to that GitHub release.
+packages to that Forgejo release.
 
 ## Usage
 
@@ -382,7 +382,7 @@ src/ghelper/
   backend/setup_check.py  prerequisite checks, pkexec fixes, diagnostics JSON
   backend/slash.py      ROG Slash LED bar control through asusd
   backend/system.py     sysfs telemetry (temps, fans, battery, load)
-  backend/updates.py    GitHub Releases update checker
+  backend/updates.py    Forgejo Releases update checker
   backend/display.py    refresh-rate control (KDE, GNOME, Hyprland, wlroots)
   ui/main_view.py       G-Helper-style main page
   ui/fans_window.py     Fans + Power window (PPT + fan charts)

@@ -3,10 +3,11 @@
 # One-command prerequisite and package installer for g-helper-linux.
 set -euo pipefail
 
-REPO_SLUG="hypertxtc/g-helper-linux"
+FORGEJO_HOST="https://git.hypertextcoffee.com"
+REPO_SLUG="hypertext/g-helper-linux"
 CARDWIRE_REPO="OpenGamingCollective/cardwire"
-RAW_BASE="https://raw.githubusercontent.com/${REPO_SLUG}/main"
-GHELPER_API="https://api.github.com/repos/${REPO_SLUG}/releases/latest"
+RAW_BASE="${FORGEJO_HOST}/${REPO_SLUG}/raw/branch/main"
+GHELPER_API="${FORGEJO_HOST}/api/v1/repos/${REPO_SLUG}/releases/latest"
 CARDWIRE_API="https://api.github.com/repos/${CARDWIRE_REPO}/releases/latest"
 
 DRY_RUN=0
@@ -30,7 +31,7 @@ Options:
   -y, --yes         Accept prompts non-interactively
   --no-launch       Do not launch ghelper-linux after installation
   --build-asusctl   Force building the headless asusctl .deb locally (Ubuntu/Zorin)
-  --local-dir DIR   Prefer local packages or checkout in DIR before GitHub releases
+  --local-dir DIR   Prefer local packages or checkout in DIR before Forgejo/GitHub releases
   -h, --help        Show this help message
 EOF
 }
@@ -151,7 +152,10 @@ resolve_release_asset() {
 import json, re, sys, urllib.request
 
 api_url, pattern = sys.argv[1], sys.argv[2]
-req = urllib.request.Request(api_url, headers={"User-Agent": "g-helper-linux-setup"})
+req = urllib.request.Request(
+    api_url,
+    headers={"User-Agent": "g-helper-linux-setup", "Accept": "application/json"},
+)
 with urllib.request.urlopen(req, timeout=8) as resp:
     data = json.load(resp)
 rx = re.compile(pattern)
@@ -373,12 +377,12 @@ install_arch_family() {
     elif [ -n "$script_dir" ] && [ -f "$(dirname "$script_dir")/install.sh" ]; then
         src_root="$(dirname "$script_dir")"
     else
-        src_root="$WORK_DIR/g-helper-linux-main"
+        src_root="$WORK_DIR/g-helper-linux"
         if [ "$DRY_RUN" -eq 1 ]; then
             printf '[dry-run] download source tarball and run sudo ./install.sh\n'
             return 0
         fi
-        curl -fsSL "https://github.com/${REPO_SLUG}/archive/refs/heads/main.tar.gz" \
+        curl -fsSL "${FORGEJO_HOST}/${REPO_SLUG}/archive/main.tar.gz" \
             | tar -xz -C "$WORK_DIR"
     fi
     run_sudo "$src_root/install.sh"
